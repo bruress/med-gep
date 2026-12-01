@@ -1,0 +1,11 @@
+### архив проекта
+med-grep.zip
+
+### секреты
+.env
+
+### результаты maven сборки
+backend/target/
+
+### бинарный файл, который скачивает нужную версию maven
+.mvn/wrapper/maven-wrapper.jar
