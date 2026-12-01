@@ -9,3 +9,6 @@ backend/target/
 
 ### бинарный файл, который скачивает нужную версию maven
 .mvn/wrapper/maven-wrapper.jar
+
+### локальные файлы .vim
+.vim
