@@ -1,6 +1,10 @@
 ### архив проекта
 med-grep.zip
 
+### загруженные файлы
+backend/storage
+meow.txt
+
 ### секреты
 .env
 
