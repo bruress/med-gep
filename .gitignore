@@ -4,6 +4,8 @@ med-grep.zip
 ### загруженные файлы
 backend/storage
 meow.txt
+primer.xml
+send-soap.sh
 
 ### секреты
 .env
