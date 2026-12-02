@@ -1,11 +1,9 @@
 ### архив проекта
 med-grep.zip
 
-### загруженные файлы
+### файлы
 backend/storage
-meow.txt
-primer.xml
-send-soap.sh
+frontend/
 
 ### секреты
 .env

@@ -3,6 +3,7 @@ package com.github.bruress.med_grep.endpoint;
 import com.github.bruress.med_grep.service.DocumentValidationService;
 import com.github.bruress.med_grep.service.ElasticsearchStorageService;
 import com.github.bruress.med_grep.service.XmlToJsonService;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,6 +15,7 @@ import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.transform.Source;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.ws.server.endpoint.annotation.Endpoint;
 import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
@@ -27,17 +29,14 @@ import org.w3c.dom.NodeList;
 @Endpoint
 public class DocumentUploadEndpoint {
 
-    private final DocumentValidationService documentValidationService;
-    private final XmlToJsonService xmlToJsonService;
-    private final ElasticsearchStorageService elasticsearchStorageService;
+    @Autowired
+    private DocumentValidationService documentValidationService;
 
-    public DocumentUploadEndpoint(DocumentValidationService documentValidationService,
-                                  XmlToJsonService xmlToJsonService,
-                                  ElasticsearchStorageService elasticsearchStorageService) {
-        this.documentValidationService = documentValidationService;
-        this.xmlToJsonService = xmlToJsonService;
-        this.elasticsearchStorageService = elasticsearchStorageService;
-    }
+    @Autowired
+    private XmlToJsonService xmlToJsonService;
+
+    @Autowired
+    private ElasticsearchStorageService elasticsearchStorageService;
 
     @Value("${spring.storage.path}")
     private String storagePath;
@@ -49,7 +48,7 @@ public class DocumentUploadEndpoint {
     private static final String NAMESPACE_URI =
             "http://med-grep.example.com/document";
 
-    // если .xml веутри soap:Body соответсвтует, то вызывается upload
+    // если .xml внутри soap:Body соответсвтует, то вызывается upload
     @PayloadRoot(
             namespace = NAMESPACE_URI,
             localPart = "uploadDocumentRequest"
@@ -81,7 +80,6 @@ public class DocumentUploadEndpoint {
             try {
                 documentValidationService.validate(document);
             } catch (Exception exception) {
-                log.warn("Отсутствуют обязательных данные XML", exception);
                 return response("ERROR", exception.getMessage());
             }
 
