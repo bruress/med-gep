@@ -1,5 +1,6 @@
 package com.github.bruress.med_grep.endpoint;
 
+import com.github.bruress.med_grep.service.DocumentValidationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,11 +18,18 @@ import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
 import org.springframework.ws.server.endpoint.annotation.RequestPayload;
 import org.springframework.ws.server.endpoint.annotation.ResponsePayload;
 import org.springframework.xml.transform.StringSource;
+import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 @Endpoint
 public class DocumentUploadEndpoint {
+
+    private final DocumentValidationService documentValidationService;
+
+    public DocumentUploadEndpoint(DocumentValidationService documentValidationService) {
+        this.documentValidationService = documentValidationService;
+    }
 
     @Value("${spring.storage.path}")
     private String storagePath;
@@ -60,7 +68,14 @@ public class DocumentUploadEndpoint {
                 return response("ERROR", "Файл пустой");
             }
 
-            validateXml(fileContent);
+            Document document = parseXml(fileContent);
+
+            try {
+                documentValidationService.validate(document);
+            } catch (Exception exception) {
+                log.warn("Отсутствуют обязательных данные XML", exception);
+                return response("ERROR", exception.getMessage());
+            }
 
             log.info("XML-файл {} получен", file);
 
@@ -90,12 +105,13 @@ public class DocumentUploadEndpoint {
     }
 
     // защита от XXE-уязвимостей + парсинг
-    private static void validateXml(byte[] fileContent) throws Exception {
+    private static Document parseXml(byte[] fileContent) throws Exception {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance(); // настраиваем для парсера "песочницу"
 
+        factory.setNamespaceAware(true); // привязка к namespace
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true); // полный запрет DOCTYPE
 
-        factory.newDocumentBuilder().parse(new ByteArrayInputStream(fileContent)); // разбираем .xml
+        return factory.newDocumentBuilder().parse(new ByteArrayInputStream(fileContent)); // разбираем .xml
     }
 
     private static Source response(String status, String message) {
