@@ -33,7 +33,7 @@ public class DocumentValidationService {
         }
 
         Element field = (Element) fields.item(0);
-        NodeList values = field.getElementsByTagNameNS(RM_NAMESPACE, valueName).item(0).getTextContent().trim();
+        NodeList values = field.getElementsByTagNameNS(RM_NAMESPACE, valueName);
 
         if (values.getLength() == 0) {
             return "";
