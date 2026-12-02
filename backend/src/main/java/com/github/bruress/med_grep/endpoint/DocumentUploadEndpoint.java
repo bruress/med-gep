@@ -1,6 +1,8 @@
 package com.github.bruress.med_grep.endpoint;
 
 import com.github.bruress.med_grep.service.DocumentValidationService;
+import com.github.bruress.med_grep.service.ElasticsearchStorageService;
+import com.github.bruress.med_grep.service.XmlToJsonService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,9 +28,15 @@ import org.w3c.dom.NodeList;
 public class DocumentUploadEndpoint {
 
     private final DocumentValidationService documentValidationService;
+    private final XmlToJsonService xmlToJsonService;
+    private final ElasticsearchStorageService elasticsearchStorageService;
 
-    public DocumentUploadEndpoint(DocumentValidationService documentValidationService) {
+    public DocumentUploadEndpoint(DocumentValidationService documentValidationService,
+                                  XmlToJsonService xmlToJsonService,
+                                  ElasticsearchStorageService elasticsearchStorageService) {
         this.documentValidationService = documentValidationService;
+        this.xmlToJsonService = xmlToJsonService;
+        this.elasticsearchStorageService = elasticsearchStorageService;
     }
 
     @Value("${spring.storage.path}")
@@ -77,9 +85,12 @@ public class DocumentUploadEndpoint {
                 return response("ERROR", exception.getMessage());
             }
 
-            log.info("XML-файл {} получен", file);
+            String json = xmlToJsonService.convert(fileContent);
+            String elasticId = elasticsearchStorageService.save(json);
 
-            return response("RECEIVED", "Файл получен");
+            log.info("XML-файл {} сохранён в Elasticsearch с ID {}", file, elasticId);
+
+            return response("SAVED", "Документ сохранён в Elasticsearch. ID: " + elasticId);
 
         } catch (Exception exception) {
             log.error("Ошибка обработки файла", exception);
