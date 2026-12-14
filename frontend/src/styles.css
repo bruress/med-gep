@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+  background-color: #FAFCFF;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1410px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  box-sizing: border-box;
+}

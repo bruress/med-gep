@@ -3,7 +3,6 @@ med-grep.zip
 
 ### файлы
 backend/storage
-frontend/
 
 ### секреты
 .env
@@ -16,3 +15,11 @@ backend/target/
 
 ### локальные файлы .vim
 .vim
+
+### фронтенд
+frontend/node_modules/
+frontend/dev-server/
+frontend/cache/
+frontend/.angular/
+frontend/dist
+frontend/coverage
