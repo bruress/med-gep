@@ -1,0 +1,65 @@
+<div class="flex-col flex min-h-screen">
+  <app-header />
+  <main class="page-container flex-1 py-16">
+    <div class="flex justify-between items-center mb-10">
+        <h1 class="text-dark font-bold text-4xl">Медицинские документы</h1>
+        <button class="button-click gap-5 flex items-center justify-center rounded-2xl bg-[#0D4CD3] hover:bg-[#1046B8] duration-300 p-6">
+            <img class="w-[16px] h-[16px]" src="/plus_icon.svg" alt="Добавить">
+            <span class="-translate-y-0.5 leading-none text-white text-2xl">Загрузить документ</span>
+        </button>
+    </div>
+    <div class="bg-white p-16 rounded-2xl shadow-[0_14px_48px_rgba(230,235,230,0.8),_0_4px_4px_rgba(230,235,230,0.8)]">
+        <div class="button-click flex justify-between mb-10">
+          <div class="form gap-2.5 max-w-150">
+              <img src="/magnifier_icon.svg" alt="Поиск">
+              <span>Поиск...</span>
+          </div>
+          <div class="button-click form justify-between max-w-75">
+              <div class="flex gap-2.5">
+                <img src="/filter_icon.svg" alt="Фильтры">
+                <span>Фильтры</span>
+              </div>
+              <img class="w-5 h-2.5" src="/drop_list_icon.svg" alt="Список фильтров">
+          </div>
+      </div>
+        <p class="text-[#0D4CD3] text-[14px] mb-10">Документов: 10 шт.</p>
+        <div class="overflow-x-auto">
+            <table class="w-full table-fixed">
+                <thead class="text-[#0D4CD3] text-left font-bold text-[16px]">
+                    <tr>
+                        <th scope="col" class="pb-5">Документ</th>
+                        <th scope="col" class="pb-5">Пациент</th>
+                        <th scope="col" class="pb-5 text-center">Дата обработки</th>
+                        <th scope="col" class="pb-5 text-center">Код МКБ-10</th>
+                        <th scope="col" class="pb-5 text-center">Подтвержденность случая</th>
+                    </tr>
+                </thead>
+                <tbody class="text-dark text-[14px]">
+                    <tr>
+                        <td class="py-5">
+                            <div class="flex items-center gap-4">
+                                <img src="/document_icon.svg" alt="Документ">
+                                <div class="gap-0.5">
+                                    <h1>Выписной эприкриз</h1>
+                                    <span class="text-[10px]">cct 39064</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-5">Миронова Анна Сергеевна</td>
+                        <td class="py-5 text-center">09.11.2026</td>
+                        <td class="py-5 text-center">B18.2</td>
+                        <td class="py-5 text-center">
+                            <div class="flex gap-2.5 items-center justify-center">
+                                <span class="rounded-full inline-block bg-[#16A086] w-2.5 h-2.5"></span>
+                                <span>Подтверждён</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <router-outlet />
+  </main>
+  <app-footer />
+</div>

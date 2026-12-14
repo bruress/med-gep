@@ -1,11 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './layout/header/header';
-import { FooterComponent } from './layout/footer/footer';
-import { LogoComponent } from './components/logo/logo';
+import { DocumentPageComponent } from './pages/document/document-page';
 
 @Component({
-  imports: [RouterOutlet, HeaderComponent, FooterComponent],
+  imports: [DocumentPageComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

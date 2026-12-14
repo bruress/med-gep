@@ -1,15 +1,14 @@
 import { Component } from "@angular/core";
+import { LogoComponent } from "../../components/logo/logo";
 
 @Component({
+  imports: [LogoComponent],
   selector: "app-header",
   template: `
     <header class="page-container py-[26px]">
       <div class="flex justify-between">
-        <div class="flex gap-[10px] items-center">
-          <img src="/logo_icon.svg" alt="Логотип МедГеп">
-          <h1 class="text-3xl bg-clip-text font-bold text-transparent bg-[linear-gradient(to_right,#EE2F53_55%,#0D4CD3_44%)]">медгеп</h1>
-        </div>
-          <nav class="text-2xl text-[#0D4CD3] font-bold">документы</nav>
+          <app-logo />
+          <a href="/" class="text-2xl text-[#0D4CD3] font-bold duration-300 button-click hover:text-[#1046B8]">документы</a>
       </div>
     </header>
   `
