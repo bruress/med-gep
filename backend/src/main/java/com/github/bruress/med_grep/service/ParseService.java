@@ -74,6 +74,7 @@ public class ParseService {
         String patientName = patientNode.path("ФИО_пациента").path("value").path("fio").asText(null);
         String patientSnils = patientNode.path("СНИЛС_пациента").path("value").path("snils").asText(null);
         String patientOms = patientNode.path("ОМС_пациента").path("value").path("oms").asText(null);
+        String uidVersion = root.path("uid").path("value").asText(null);
 
         String creationDate = detailsNode.path("Дата_создания_документа").path("value").path("value").asText(null);
         String visitDate = hospitalizationNode.path("Прием").path("Дата_приема").path("value").asText(null);
