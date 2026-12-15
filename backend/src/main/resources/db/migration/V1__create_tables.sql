@@ -19,7 +19,7 @@ CREATE TABLE closure_reasons (
 
 CREATE TABLE ccts (
     cct_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    code TEXT UNIQUE,
+    code INTEGER UNIQUE,
     name TEXT
 );
 
@@ -46,6 +46,7 @@ CREATE TABLE medical_institutions (
 
 CREATE TABLE documents (
     document_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    document_xml_id TEXT UNIQUE,
     patient_id INTEGER NOT NULL,
     template_id INTEGER NOT NULL,
     elastic_id INTEGER NOT NULL,
