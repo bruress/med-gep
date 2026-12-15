@@ -34,4 +34,13 @@ public class Solution {
 
     @Column(name = "explanation")
     private String explanation;
+
+    protected Solution() {}
+
+    public Solution(Document document, Case caseRecord, String action, String explanation) {
+        this.document = document;
+        this.caseRecord = caseRecord;
+        this.action = action;
+        this.explanation = explanation;
+    }
 }

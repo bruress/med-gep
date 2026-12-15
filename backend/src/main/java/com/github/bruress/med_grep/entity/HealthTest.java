@@ -51,4 +51,16 @@ public class HealthTest {
 
     @Column(name = "test_date", nullable = false)
     private LocalDateTime testDate;
+
+    protected HealthTest() {}
+
+    public HealthTest(Document document, Case caseRecord, Test test, TestResult testResult,
+                      MedicalInstitution institution, LocalDateTime testDate) {
+        this.document = document;
+        this.caseRecord = caseRecord;
+        this.test = test;
+        this.testResult = testResult;
+        this.institution = institution;
+        this.testDate = testDate;
+    }
 }

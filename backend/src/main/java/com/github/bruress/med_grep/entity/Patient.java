@@ -26,4 +26,13 @@ public class Patient {
 
     @Column(name = "oms")
     private String oms;
+
+    protected Patient() {}
+
+    public Patient(String patientXmlId, String patientName, String snils, String oms) {
+        this.patientXmlId = patientXmlId;
+        this.patientName = patientName;
+        this.snils = snils;
+        this.oms = oms;
+    }
 }

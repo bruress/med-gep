@@ -55,4 +55,20 @@ public class Case {
 
     @Column(name = "closure_date")
     private LocalDateTime closureDate;
+
+    protected Case() {}
+
+    public Case(Patient patient, Hepatit hepatit, Boolean isPrimary, ClosureReason reason,
+                Boolean isOpen, Boolean isConfirmed, LocalDateTime firstVisitDate,
+                LocalDateTime detectionDate, LocalDateTime closureDate) {
+        this.patient = patient;
+        this.hepatit = hepatit;
+        this.isPrimary = isPrimary;
+        this.reason = reason;
+        this.isOpen = isOpen;
+        this.isConfirmed = isConfirmed;
+        this.firstVisitDate = firstVisitDate;
+        this.detectionDate = detectionDate;
+        this.closureDate = closureDate;
+    }
 }

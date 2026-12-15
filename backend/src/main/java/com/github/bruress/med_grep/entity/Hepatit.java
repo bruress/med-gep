@@ -20,4 +20,11 @@ public class Hepatit {
 
     @Column(name = "code")
     private String code;
+
+    protected Hepatit() {}
+
+    public Hepatit(String name, String code) {
+        this.name = name;
+        this.code = code;
+    }
 }

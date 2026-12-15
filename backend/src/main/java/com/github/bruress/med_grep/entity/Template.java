@@ -31,4 +31,13 @@ public class Template {
 
     @Column(name = "template_version")
     private String templateVersion;
+
+    protected Template() {}
+
+    public Template(Cct cct, String templateXmlId, String templateName, String templateVersion) {
+        this.cct = cct;
+        this.templateXmlId = templateXmlId;
+        this.templateName = templateName;
+        this.templateVersion = templateVersion;
+    }
 }

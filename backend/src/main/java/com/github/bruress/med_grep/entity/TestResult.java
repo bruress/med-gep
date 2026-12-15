@@ -18,4 +18,10 @@ public class TestResult {
 
     @Column(name = "result")
     private String result;
+
+    protected TestResult() {}
+
+    public TestResult(String result) {
+        this.result = result;
+    }
 }

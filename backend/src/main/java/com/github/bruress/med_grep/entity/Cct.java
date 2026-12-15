@@ -22,4 +22,10 @@ public class Cct {
     @Column(name = "name")
     private String name;
 
+    protected Cct() {}
+
+    public Cct(Integer code, String name) {
+        this.code = code;
+        this.name = name;
+    }
 }

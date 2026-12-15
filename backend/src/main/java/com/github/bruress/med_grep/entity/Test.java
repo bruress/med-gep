@@ -17,4 +17,10 @@ public class Test {
 
     @Column(name = "test_name")
     private String name;
+
+    protected Test() {}
+
+    public Test(String name) {
+        this.name = name;
+    }
 }

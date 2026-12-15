@@ -19,6 +19,12 @@ public class ClosureReason {
     @Column(name = "reason")
     private String reason;
 
+    protected ClosureReason() {}
+
+    public ClosureReason(String reason) {
+        this.reason = reason;
+    }
+
     public Integer getId() {
         return id;
     }

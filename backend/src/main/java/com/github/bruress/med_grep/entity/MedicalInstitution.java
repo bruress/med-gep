@@ -23,4 +23,12 @@ public class MedicalInstitution {
 
     @Column(name = "is_outpatient")
     private Boolean isOutpatient;
+
+    protected MedicalInstitution() {}
+
+    public MedicalInstitution(String name, String institutionXmlCode, Boolean isOutpatient) {
+        this.name = name;
+        this.institutionXmlCode = institutionXmlCode;
+        this.isOutpatient = isOutpatient;
+    }
 }

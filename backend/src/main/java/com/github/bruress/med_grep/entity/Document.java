@@ -60,4 +60,22 @@ public class Document {
 
     @Column(name = "is_recovered")
     private Boolean isRecovered;
+
+    protected Document() {}
+
+    public Document(String documentXmlId, Patient patient, Template template,
+                    ElasticsearchDocument elasticsearchDocument, MedicalInstitution institution,
+                    LocalDateTime creationDate, LocalDateTime visitDate, String uidVersion,
+                    Boolean isRecovered) {
+        this.documentXmlId = documentXmlId;
+        this.patient = patient;
+        this.template = template;
+        this.elasticsearchDocument = elasticsearchDocument;
+        this.institution = institution;
+        this.creationDate = creationDate;
+        this.updateDate = LocalDateTime.now();
+        this.visitDate = visitDate;
+        this.uidVersion = uidVersion;
+        this.isRecovered = isRecovered;
+    }
 }

@@ -27,4 +27,10 @@ public class TestResultPhrase {
     @JoinColumn(name = "test_result_id", nullable = false)
     private TestResult testResult;
 
+    protected TestResultPhrase() {}
+
+    public TestResultPhrase(String phrase, TestResult testResult) {
+        this.phrase = phrase;
+        this.testResult = testResult;
+    }
 }

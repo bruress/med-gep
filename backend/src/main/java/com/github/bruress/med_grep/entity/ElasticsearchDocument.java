@@ -17,4 +17,10 @@ public class ElasticsearchDocument {
 
     @Column(name = "elastic_json_id", nullable = false)
     private String elasticJsonId;
+
+    protected ElasticsearchDocument() {}
+
+    public ElasticsearchDocument(String elasticJsonId) {
+        this.elasticJsonId = elasticJsonId;
+    }
 }
