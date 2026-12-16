@@ -87,7 +87,7 @@ public class ParseService {
         String institutionName = institutionNode.path("Наименование").path("value").path("value").asText(null);
         String institutionXmlCode = institutionNode.path("ИД_объекта").path("value").path("id").asText(null);
         JsonNode outpatientNode = institutionNode.path("Амбулаторная_медицинская_организация").path("value");
-        Boolean outpatient = outpatientNode.isBoolean() ? outpatientNode.booleanValue() : null;
+        Boolean outpatient = readBoolean(outpatientNode);
 
         String hepatitisCode = diagnosisNode.path("data").path("Код_по_МКБ_10").path("value").path("defining_code").path("code_string").asText(null);
         String hepatitisName = diagnosisNode.path("data").path("Развернутый_клинический_диагноз").path("value").path("value").asText(null);
@@ -95,12 +95,12 @@ public class ParseService {
         Boolean isMainDiagnosis = mainDiagnosisNode.isMissingNode() ? (competingDiagnosisNode.isMissingNode() ? null : false) : true;
 
         JsonNode primaryCaseNode = caseNode.path("Первичность").path("value");
-        Boolean primaryCase = primaryCaseNode.isBoolean() ? primaryCaseNode.booleanValue() : null;
+        Boolean primaryCase = readBoolean(primaryCaseNode);
 
         JsonNode openCaseNode = caseNode.path("Случай_открыт").path("value");
-        Boolean openCase = openCaseNode.isBoolean() ? openCaseNode.booleanValue() : null;
+        Boolean openCase = readBoolean(openCaseNode);
         JsonNode confirmedCaseNode = caseNode.path("Случай_подтвержден").path("value");
-        Boolean confirmedCase = confirmedCaseNode.isBoolean() ? confirmedCaseNode.booleanValue() : null;
+        Boolean confirmedCase = readBoolean(confirmedCaseNode);
         String closureReason = caseNode.path("Причина_закрытия").path("value").path("value").asText(null);
         String firstVisitDate = caseNode.path("Дата_первичного_обращения").path("value").path("value").asText(null);
         String detectionDate = caseNode.path("Дата_выявления").path("value").path("value").asText(null);
@@ -126,6 +126,19 @@ public class ParseService {
                 firstVisitDate, detectionDate, closureDate, researchName, researchDate, researchResult,
                 testName, testResult, testDate, solutionAction, solutionExplanation
         );
+    }
+
+    private Boolean readBoolean(JsonNode node) {
+        if (node.isBoolean()) {
+            return node.booleanValue();
+        }
+        if ("true".equalsIgnoreCase(node.asText())) {
+            return true;
+        }
+        if ("false".equalsIgnoreCase(node.asText())) {
+            return false;
+        }
+        return null;
     }
 
 }

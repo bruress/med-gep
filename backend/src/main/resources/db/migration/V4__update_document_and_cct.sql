@@ -1,0 +1,5 @@
+ALTER TABLE ccts
+    ALTER COLUMN code TYPE INTEGER USING code::INTEGER;
+
+ALTER TABLE documents
+    ADD COLUMN document_xml_id TEXT UNIQUE;

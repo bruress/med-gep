@@ -3,13 +3,17 @@
   <main class="page-container flex-1 py-16">
     <div class="flex justify-between items-center mb-10">
         <h1 class="text-dark font-bold text-4xl">Медицинские документы</h1>
-        <button class="button-click gap-5 flex items-center justify-center rounded-2xl bg-[#0D4CD3] hover:bg-[#1046B8] duration-300 p-6">
+        <input #fileInput type="file" accept=".xml,text/xml,application/xml" class="hidden" (change)="onFileSelected($event)">
+        <button type="button" [disabled]="uploading()" (click)="fileInput.click()" class="button-click gap-5 flex items-center justify-center rounded-2xl bg-[#0D4CD3] hover:bg-[#1046B8] duration-300 p-6 disabled:opacity-50">
             <img class="w-[16px] h-[16px]" src="/plus_icon.svg" alt="Добавить">
-            <span class="-translate-y-0.5 leading-none text-white text-2xl">Загрузить документ</span>
+            <span class="-translate-y-0.5 leading-none text-white text-2xl">{{ uploading() ? 'Загрузка...' : 'Загрузить документ' }}</span>
         </button>
     </div>
+    @if (uploadError()) {
+        <p role="alert" class="mb-5 text-red-600">{{ uploadError() }}</p>
+    }
     <div class="bg-white p-16 rounded-2xl shadow-[0_14px_48px_rgba(230,235,230,0.8),_0_4px_4px_rgba(230,235,230,0.8)]">
-        <div class="button-click flex justify-between mb-10">
+        <!--<div class="button-click flex justify-between mb-10">
           <div class="form gap-2.5 max-w-150">
               <img src="/magnifier_icon.svg" alt="Поиск">
               <span>Поиск...</span>
@@ -21,8 +25,8 @@
               </div>
               <img class="w-5 h-2.5" src="/drop_list_icon.svg" alt="Список фильтров">
           </div>
-      </div>
-        <p class="text-[#0D4CD3] text-[14px] mb-10">Документов: 10 шт.</p>
+      </div>-->
+        <p class="text-[#0D4CD3] text-[14px] mb-10">Документов: {{ documents().length }} шт.</p>
         <div class="overflow-x-auto">
             <table class="w-full table-fixed">
                 <thead class="text-[#0D4CD3] text-left font-bold text-[16px]">
@@ -35,26 +39,32 @@
                     </tr>
                 </thead>
                 <tbody class="text-dark text-[14px]">
+                    @for (document of documents(); track document.id) {
                     <tr>
-                        <td class="py-5">
+                        <td class="py-5 align-middle">
                             <div class="flex items-center gap-4">
-                                <img src="/document_icon.svg" alt="Документ">
-                                <div class="gap-0.5">
-                                    <h1>Выписной эприкриз</h1>
-                                    <span class="text-[10px]">cct 39064</span>
+                                <img class="shrink-0" src="/document_icon.svg" alt="">
+                                <div class="flex min-w-0 flex-col gap-1 leading-snug">
+                                    <span>{{ document.name ?? 'Без названия' }}</span>
+                                    <span class="text-[11px] text-slate-500">CCT {{ document.cctCode ?? '—' }}</span>
                                 </div>
                             </div>
                         </td>
-                        <td class="py-5">Миронова Анна Сергеевна</td>
-                        <td class="py-5 text-center">09.11.2026</td>
-                        <td class="py-5 text-center">B18.2</td>
+                        <td class="py-5">{{ document.patientName ?? '—' }}</td>
+                        <td class="py-5 text-center">{{ document.processedAt | date:'dd.MM.yyyy' }}</td>
+                        <td class="py-5 text-center">{{ document.diagnosisCode ?? '—' }}</td>
                         <td class="py-5 text-center">
+                            @if (document.confirmed !== null) {
                             <div class="flex gap-2.5 items-center justify-center">
-                                <span class="rounded-full inline-block bg-[#16A086] w-2.5 h-2.5"></span>
-                                <span>Подтверждён</span>
+                                <span class="rounded-full inline-block w-2.5 h-2.5 shrink-0" [style.background-color]="document.confirmed ? '#16A086' : '#f43f5e'"></span>
+                                <span>{{ document.confirmed ? 'Подтверждён' : 'Не подтверждён' }}</span>
                             </div>
+                            } @else { — }
                         </td>
                     </tr>
+                    } @empty {
+                    <tr><td colspan="5" class="py-8 text-center">Документов пока нет</td></tr>
+                    }
                 </tbody>
             </table>
         </div>
