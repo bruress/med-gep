@@ -32,6 +32,7 @@ public class ParseService {
             Boolean isRecovered,
             String hepatitisCode,
             String hepatitisName,
+            Boolean isMainDiagnosis,
             Boolean isPrimary,
             Boolean isOpen,
             Boolean isConfirmed,
@@ -58,7 +59,9 @@ public class ParseService {
         JsonNode patientNode = detailsNode.path("Пациент");
         JsonNode hospitalizationNode = detailsNode.path("Данные_о_пациенте_и_времени_его_пребывания_в_больнице");
         JsonNode institutionNode = detailsNode.path("Структура_медицинской_организации");
-        JsonNode diagnosisNode = detailsNode.path("Диагноз").path("Основной_диагноз");
+        JsonNode mainDiagnosisNode = detailsNode.path("Диагноз").path("Основной_диагноз");
+        JsonNode competingDiagnosisNode = detailsNode.path("Диагноз").path("Конкурирующий_диагноз");
+        JsonNode diagnosisNode = mainDiagnosisNode.isMissingNode() ? competingDiagnosisNode : mainDiagnosisNode;
         JsonNode caseNode = diagnosisNode.path("Данные_случая");
         JsonNode researchNode = detailsNode.path("Инструментальные_исследования").path("data").path("Исследование");
         JsonNode solutionNode = detailsNode.path("Решение_по_случаю");
@@ -89,6 +92,8 @@ public class ParseService {
         String hepatitisCode = diagnosisNode.path("data").path("Код_по_МКБ_10").path("value").path("defining_code").path("code_string").asText(null);
         String hepatitisName = diagnosisNode.path("data").path("Развернутый_клинический_диагноз").path("value").path("value").asText(null);
 
+        Boolean isMainDiagnosis = mainDiagnosisNode.isMissingNode() ? (competingDiagnosisNode.isMissingNode() ? null : false) : true;
+
         JsonNode primaryCaseNode = caseNode.path("Первичность").path("value");
         Boolean primaryCase = primaryCaseNode.isBoolean() ? primaryCaseNode.booleanValue() : null;
 
@@ -116,7 +121,8 @@ public class ParseService {
                 documentXmlId, patientXmlId, patientName, patientSnils, patientOms,
                 uidVersion, creationDate, visitDate, institutionName, institutionXmlCode, outpatient,
                 hospitalizationOutcome, recovered,
-                hepatitisCode, hepatitisName, primaryCase, openCase, confirmedCase, closureReason,
+                hepatitisCode, hepatitisName, isMainDiagnosis,
+                primaryCase, openCase, confirmedCase, closureReason,
                 firstVisitDate, detectionDate, closureDate, researchName, researchDate, researchResult,
                 testName, testResult, testDate, solutionAction, solutionExplanation
         );

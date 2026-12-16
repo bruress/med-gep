@@ -27,4 +27,8 @@ public class Hepatit {
         this.name = name;
         this.code = code;
     }
+
+    public String getName() {
+        return name;
+    }
 }

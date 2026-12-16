@@ -4,7 +4,8 @@ med-grep.zip
 ### файлы
 backend/storage
 primer_epikriza_xml.txt
-CaseDeterminationService.java
+*.docx
+02_функциональность/
 
 ### секреты
 .env

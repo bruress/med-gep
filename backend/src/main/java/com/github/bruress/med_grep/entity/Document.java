@@ -61,12 +61,15 @@ public class Document {
     @Column(name = "is_recovered")
     private Boolean isRecovered;
 
+    @Column(name = "is_main_diagnosis")
+    private Boolean isMainDiagnosis;
+
     protected Document() {}
 
     public Document(String documentXmlId, Patient patient, Template template,
                     ElasticsearchDocument elasticsearchDocument, MedicalInstitution institution,
                     LocalDateTime creationDate, LocalDateTime visitDate, String uidVersion,
-                    Boolean isRecovered) {
+                    Boolean isRecovered, Boolean isMainDiagnosis) {
         this.documentXmlId = documentXmlId;
         this.patient = patient;
         this.template = template;
@@ -77,5 +80,6 @@ public class Document {
         this.visitDate = visitDate;
         this.uidVersion = uidVersion;
         this.isRecovered = isRecovered;
+        this.isMainDiagnosis = isMainDiagnosis;
     }
 }
